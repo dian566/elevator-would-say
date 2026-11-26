@@ -11,14 +11,17 @@ elevator could say, since only an elevator holds the door.
 from os import makedirs
 
 ENTRY = "Yes, I saw you sprinting. No, I didn't hold the door. We all have boundaries."
+MAX_CHARS = 120
 
 
 def write_entry() -> None:
     """Write the entry to /output/entry.txt, nothing else."""
     if not ENTRY.strip():
         raise ValueError("entry must not be empty or only whitespace")
-    if len(ENTRY) > 120:
-        raise ValueError("entry must be at most 120 characters")
+    if ENTRY != ENTRY.strip():
+        raise ValueError("entry must not start or end with whitespace")
+    if len(ENTRY) > MAX_CHARS:
+        raise ValueError(f"entry must be at most {MAX_CHARS} characters")
     if "\n" in ENTRY:
         raise ValueError("entry must be a single line")
     makedirs("/output", exist_ok=True)
